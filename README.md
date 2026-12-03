@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MRH Global Travel — Frontend Website
+
+Corporate travel agency, international consultancy, and Bangladesh domestic tourism web application built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, **React Hook Form**, and **Zod**.
+
+> **Tagline:** *"Guiding your journey, building your dreams."*
+
+## Features
+
+- **International Travel & Consultancy:** Dedicated pages for Hajj & Umrah, Student Consultancy, Visit Visa, Work Visa, Air Ticketing (inquiry-based), and Worldwide Visa Processing.
+- **Destination Directory & Blog:** Filterable international destinations, travel blog with search/categories/pagination, searchable categorized FAQs, and legal placeholder pages.
+- **Bangladesh Domestic Tourism (`/bangladesh-tours`):**
+  - 16 Bangladesh tourist destinations with dedicated guide pages (`/bangladesh-tours/[slug]`).
+  - Interactive Bangladesh destination map with clickable markers.
+  - Filterable domestic tour package directory (`/domestic-packages`) and detailed itinerary pages (`/domestic-packages/[slug]`).
+  - Inquiry-based domestic tour booking form (`/domestic-tours/book`) with dynamic demo price calculation and pre-filled WhatsApp contact integration.
+  - Frontend Admin Dashboard UI (`/admin/domestic-tourism`) for managing destinations, packages, booking inquiries, status updates, and CSV exports.
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` — Start the Next.js development server
+- `npm run build` — Build the production bundle
+- `npm run start` — Start the production server
+- `npm run lint` — Run ESLint checks
 
-## Learn More
+## Media & Branding Configuration
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Company contact details and navigation are centralized in `src/config/site.ts`.
+- Image URLs and logo placeholder settings are centralized in `src/config/images.ts` (see `public/assets/README.md` for local asset folder conventions).
