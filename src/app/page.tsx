@@ -20,6 +20,7 @@ import { ServiceCard } from "@/components/shared/ServiceCard";
 import { DestinationCard } from "@/components/shared/DestinationCard";
 import { FaqAccordion } from "@/components/shared/FaqAccordion";
 import { ConsultationCTA } from "@/components/shared/ConsultationCTA";
+import { ServiceIcon } from "@/components/shared/ServiceIcon";
 import {
   FadeIn,
   StaggerContainer,
@@ -57,11 +58,18 @@ function WhyChooseIcon({ icon }: { icon: WhyChooseItem["icon"] }) {
 
 export default function HomePage() {
   const previewFaqs = faqsData.slice(0, 6);
+  const heroFeaturedServices = [
+    servicesData[0], // Hajj & Umrah
+    servicesData[1], // Student Consultancy
+    servicesData[5], // Worldwide Visa Processing
+    servicesData[4], // Air Ticketing
+  ];
 
   return (
     <>
       {/* Section 1: Hero Section */}
       <section className="relative overflow-hidden bg-navy-dark text-white">
+        {/* Full-Width Travel Background Image */}
         <div className="absolute inset-0">
           <Image
             src={imageConfig.hero.main}
@@ -69,40 +77,107 @@ export default function HomePage() {
             fill
             priority
             sizes="100vw"
-            className="object-cover opacity-35"
+            className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-navy-dark/90 via-navy/85 to-navy-dark/95" />
+          <div className="absolute inset-0 bg-gradient-to-r from-navy-dark/65 via-navy-dark/30 to-navy-dark/15" />
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-16 sm:px-6 sm:pb-24 sm:pt-24 lg:px-8">
-          <div className="max-w-3xl space-y-6">
-            <Badge variant="darkGold" className="uppercase tracking-wider">
-              {siteConfig.companyName} &bull; {siteConfig.tagline}
-            </Badge>
-            <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Your Journey to the World{" "}
-              <span className="text-gold-light">Starts Here.</span>
-            </h1>
-            <p className="max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
-              Trusted international travel consultancy and visa guidance from
-              Bangladesh — assisting pilgrims, students, families, and
-              professionals with Hajj &amp; Umrah, student admissions, visit and
-              work visa documentation, and global air ticketing.
-            </p>
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <Button asChild variant="gold" size="lg">
-                <Link href="/services">
-                  Explore Our Services
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </Button>
-              <Button asChild variant="outline-light" size="lg">
-                <Link href="/contact">Contact Our Experts</Link>
-              </Button>
-            </div>
+        <div className="relative mx-auto max-w-7xl px-4 pb-14 pt-12 sm:px-6 sm:pb-20 sm:pt-18 lg:px-8">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Left Side: Introduction, Headline, Description & CTAs */}
+            <FadeIn direction="right" className="space-y-6 lg:col-span-6">
+              <Badge variant="darkGold" className="uppercase tracking-wider">
+                {siteConfig.companyName} &bull; {siteConfig.tagline}
+              </Badge>
+
+              <h1 className="text-4xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.4rem]">
+                Your Journey to the World{" "}
+                <span className="text-gold-light">Starts Here.</span>
+              </h1>
+
+              <p className="max-w-xl text-base leading-relaxed text-slate-100 sm:text-lg">
+                Your trusted international travel consultancy and Bangladesh
+                domestic tour partner — guiding pilgrims, students, families,
+                and professionals with Hajj &amp; Umrah, study abroad, global
+                visa processing, and air ticketing.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-4 pt-1">
+                <Button asChild variant="gold" size="lg">
+                  <Link href="/services">
+                    Explore Our Services
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </Button>
+                <Button asChild variant="outline-light" size="lg">
+                  <Link href="/contact">Contact Our Experts</Link>
+                </Button>
+              </div>
+
+              <div className="grid grid-cols-3 gap-3 border-t border-white/15 pt-5 text-xs sm:max-w-lg">
+                <div>
+                  <p className="text-lg font-extrabold text-gold-light sm:text-xl">
+                    6 Divisions
+                  </p>
+                  <p className="text-slate-200">Core Travel Services</p>
+                </div>
+                <div>
+                  <p className="text-lg font-extrabold text-gold-light sm:text-xl">
+                    16+ Places
+                  </p>
+                  <p className="text-slate-200">Bangladesh &amp; Global</p>
+                </div>
+                <div>
+                  <p className="text-lg font-extrabold text-gold-light sm:text-xl">
+                    1-on-1 Care
+                  </p>
+                  <p className="text-slate-200">Transparent Guidance</p>
+                </div>
+              </div>
+            </FadeIn>
+
+            {/* Right Side: 4-Image Grid Representing Main Services */}
+            <FadeIn direction="left" className="lg:col-span-6">
+              <div className="grid grid-cols-2 gap-4 sm:gap-5">
+                {heroFeaturedServices.map((service, index) => (
+                  <Link
+                    key={service.slug}
+                    href={service.href}
+                    className={`group relative overflow-hidden rounded-2xl border border-white/25 bg-navy-dark/40 shadow-2xl transition-all duration-300 hover:-translate-y-1 hover:border-gold-light/70 ${
+                      index % 2 === 1 ? "sm:translate-y-4" : ""
+                    }`}
+                  >
+                    <div className="relative aspect-[4/3] w-full sm:aspect-[4/4.2]">
+                      <Image
+                        src={service.image}
+                        alt={service.imageAlt}
+                        fill
+                        priority={index < 2}
+                        sizes="(max-width: 640px) 46vw, (max-width: 1024px) 45vw, 24vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/95 via-navy-dark/35 to-transparent" />
+
+                      <div className="absolute left-3 top-3 flex h-9 w-9 items-center justify-center rounded-xl bg-white/95 text-navy shadow-md transition-colors group-hover:bg-gold group-hover:text-navy-dark">
+                        <ServiceIcon name={service.icon} className="h-4.5 w-4.5" />
+                      </div>
+
+                      <div className="absolute bottom-3 left-3 right-3 space-y-1">
+                        <p className="text-sm font-bold leading-snug text-white group-hover:text-gold-light transition-colors sm:text-base">
+                          {service.title}
+                        </p>
+                        <p className="hidden text-[11px] leading-snug text-slate-200 line-clamp-2 sm:block">
+                          {service.description}
+                        </p>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </FadeIn>
           </div>
 
-          <div className="mt-12">
+          <div className="mt-12 sm:mt-16">
             <HeroInquiryWidget />
           </div>
         </div>
