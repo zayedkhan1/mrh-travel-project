@@ -101,7 +101,7 @@ export function BangladeshDestinationMap({
               {/* Bangladesh Mainland Silhouette */}
               <path
                 d="M22,10 L31,9 L36,15 L44,18 L55,20 L69,20 L82,23 L84,31 L77,37 L74,47 L69,51 L71,59 L76,52 L83,50 L90,54 L88,65 L92,76 L88,88 L85,93 L80,82 L76,74 L68,75 L64,82 L55,83 L47,87 L39,85 L29,82 L24,74 L27,63 L20,54 L17,44 L19,35 L15,24 L19,15 Z"
-                fill="rgba(29, 78, 216, 0.32)"
+                fill="rgba(14, 165, 233, 0.34)"
                 stroke="#C9A227"
                 strokeWidth="0.7"
                 strokeLinejoin="round"

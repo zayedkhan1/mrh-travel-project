@@ -13,7 +13,7 @@ const buttonVariants = cva(
         royal:
           "bg-royal text-white shadow-sm hover:bg-royal-light active:scale-[0.99]",
         gold:
-          "bg-gold text-navy shadow-sm hover:bg-gold-light active:scale-[0.99]",
+          "bg-gold text-navy-dark shadow-sm hover:bg-gold-light active:scale-[0.99]",
         outline:
           "border border-slate-300 bg-white text-navy hover:bg-surface hover:border-navy/30",
         "outline-light":
